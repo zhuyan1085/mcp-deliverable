@@ -1,9 +1,10 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
 import { remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
-import McpServersGateway from '../src/index.ts'
+import McpServersGateway, { Config } from '../src/index.ts'
 import { mcpServerEntryId } from '../src/patch-store.ts'
 import type { McpServerConfig } from '../src/types.ts'
 
@@ -61,6 +62,10 @@ async function harness(): Promise<{ gateway: McpServersGateway; patchFile: strin
 }
 
 describe('McpServersGateway', () => {
+  it('rejects an explicitly empty patch path during config validation', () => {
+    expect(() => Config({ patchFile: '' })).toThrow()
+  })
+
   it('publishes the direct management methods and resolves the active profile path', async () => {
     const { gateway, patchFile } = await harness()
     expect(gateway.patchFile).toBe(patchFile)
@@ -69,6 +74,17 @@ describe('McpServersGateway', () => {
       { method: 'upsert', invocation: { kind: 'direct' } },
       { method: 'removeServer', invocation: { kind: 'direct' } },
     ])
+  })
+
+  it('falls back to the profile directory carried by the Loader context', async () => {
+    const root = await mkdtemp('/tmp/dsh-mcp-gateway-base-url-')
+    roots.push(root)
+    const ctx = new Context()
+    contexts.push(ctx)
+    ctx.baseUrl = pathToFileURL(`${root}/`).href
+    ctx.provide('loader', { entries: () => [] } as never)
+    const gateway = new McpServersGateway(ctx)
+    expect(gateway.patchFile).toBe(join(root, 'cordis.patch.yml'))
   })
 
   it('retains custom entry identity across rename and projects runtime by exact id', async () => {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { McpServersSnapshot } from '@deepseek-ai/dsh-api-remotes/client'
+import type { McpServersSnapshot } from '../../../host/mcp-servers/src/types.ts'
 import { McpServersSettingsTab, type McpServersSettingsTabProps } from '../src/client/McpServersSettingsTab.tsx'
 import { en, type McpSettingsLocaleKey } from '../src/client/locales.ts'
 

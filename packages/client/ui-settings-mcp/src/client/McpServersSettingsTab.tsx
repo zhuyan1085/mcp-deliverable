@@ -5,7 +5,7 @@ import type {
   McpServersMutationResult,
   McpServersSnapshot,
   McpServerUpsertInput,
-} from '@deepseek-ai/dsh-api-remotes/client'
+} from '../../../../host/mcp-servers/src/types.ts'
 import {
   IconEditOutline16,
   IconPlusOutline16,

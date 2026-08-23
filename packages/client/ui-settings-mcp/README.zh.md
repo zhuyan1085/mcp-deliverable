@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-Web 设置 → 插件下的本地化 **MCP 服务器**标签页。浏览器插件通过 `ctx.slots.inject()` 贡献一项 `settings.plugins.tab`，并使用由 [`api-remotes`](../../api/remotes/README.md) 挂载的类型化 MCP Remote。标签页挂载前不会读取任何配置。
+Web 设置 → 插件下的本地化 **MCP 服务器**标签页。浏览器插件通过 API Gateway 挂载自己生成的 MCP Remote；基础 Remote 组装已提供该 namespace 时则直接复用，并通过 `ctx.slots.inject()` 贡献一项 `settings.plugins.tab`。标签页挂载前不会读取任何配置。
 
 该标签页为每个由 profile 持有的 MCP 行列出准确的 Loader 条目 id、传输类型、当前连接信号与已注册工具数。它支持新增 stdio 或 Streamable HTTP server、编辑字面且有效配置的全部字段、刷新运行状态，以及在确认后删除准确的目标行。改名编辑会保留原条目 id，修改错误会持续显示在编辑器旁。
 

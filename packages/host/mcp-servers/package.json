@@ -49,6 +49,7 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@deepseek-ai/schemastery": "workspace:^",
     "js-yaml": "^4.2.0",
     "zod": "^4.4.3"
   },
@@ -72,6 +73,7 @@
     "@deepseek-ai/dsh-invariants": "workspace:^",
     "@deepseek-ai/dsh-mcp-client": "workspace:^",
     "@deepseek-ai/dsh-typert-protocol": "workspace:^",
+    "@deepseek-ai/schemastery": "workspace:^",
     "@types/js-yaml": "^4.0.9"
   }
 }

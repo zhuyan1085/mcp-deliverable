@@ -1,0 +1,4 @@
+# MCP settings bundle: Host Remote plus its package-declared Web contribution.
+- insert:
+    - id: mcp-servers
+      name: '@deepseek-ai/dsh-host-mcp-servers'
