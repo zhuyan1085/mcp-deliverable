@@ -1,7 +1,7 @@
 {
   "name": "@deepseek-ai/dsh-host-mcp-servers",
   "description": "Host Remote for profile-owned MCP server configuration and runtime state",
-  "version": "0.1.0-rc0",
+  "version": "0.1.0-rc1",
   "publishConfig": {
     "access": "public"
   },
@@ -49,6 +49,7 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@deepseek-ai/schemastery": "workspace:^",
     "js-yaml": "^4.2.0",
     "zod": "^4.4.3"
   },
@@ -72,6 +73,7 @@
     "@deepseek-ai/dsh-invariants": "workspace:^",
     "@deepseek-ai/dsh-mcp-client": "workspace:^",
     "@deepseek-ai/dsh-typert-protocol": "workspace:^",
+    "@deepseek-ai/schemastery": "workspace:^",
     "@types/js-yaml": "^4.0.9"
   }
 }

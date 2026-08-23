@@ -2,7 +2,7 @@
 
 English | [中文](README.zh.md)
 
-Localized **MCP servers** tab under Web Settings → Plugins. The browser plugin contributes one `settings.plugins.tab` entry through `ctx.slots.inject()` and uses the typed MCP Remote mounted by [`api-remotes`](../../api/remotes/README.md). It reads no configuration until the tab mounts.
+Localized **MCP servers** tab under Web Settings → Plugins. The browser plugin mounts its generated MCP Remote through the API Gateway, reuses an existing namespace when the base Remote assembly already provides it, and contributes one `settings.plugins.tab` entry through `ctx.slots.inject()`. It reads no configuration until the tab mounts.
 
 The tab lists the exact Loader entry id, transport, current connection signal, and registered tool count for every profile-owned MCP row. It supports adding stdio or Streamable HTTP servers, editing every field of a literal valid configuration, refreshing runtime state, and deleting an exact row after confirmation. Rename edits retain the original entry id, and mutation errors remain visible beside the editor.
 

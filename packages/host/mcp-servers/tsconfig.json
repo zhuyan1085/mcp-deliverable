@@ -9,6 +9,7 @@
     { "path": "../../../vendor/cordis" },
     { "path": "../../../vendor/include" },
     { "path": "../../../vendor/loader" },
+    { "path": "../../../vendor/schemastery" },
     { "path": "../../util/atomic-write" },
     { "path": "../../util/brand" },
     { "path": "../../runtime-diagnostics/invariants" },

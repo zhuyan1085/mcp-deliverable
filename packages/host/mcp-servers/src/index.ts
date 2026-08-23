@@ -2,7 +2,9 @@
 
 import type { Context, FiberState } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
+import Schema from '@deepseek-ai/schemastery'
 import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { fileURLToPath } from 'node:url'
 import type {} from 'zod'
 import {
   collectMcpRows,
@@ -29,10 +31,15 @@ import type {
 export type * from './types.ts'
 
 /** Explicit patch target for non-profile test or embedding contexts. */
-export interface McpServersGatewayConfig {
+export interface Config {
   /** Absolute patch-list file; omit to use the active launcher profile. */
   readonly patchFile?: string
 }
+
+/** User-facing plugin configuration. */
+export const Config: Schema<Config> = Schema.object({
+  patchFile: Schema.string().min(1).role('path'),
+})
 
 /** Runtime mirror: FiberState is a cross-package const enum. */
 const FIBER_STATE = {
@@ -62,12 +69,13 @@ const FIBER_PHASE = {
 } as const satisfies Record<FiberState, McpFiberPhase>
 
 /** Select the active profile layer owned by this process. */
-function resolvePatchFile(ctx: Context, config: McpServersGatewayConfig): string {
+function resolvePatchFile(ctx: Context, config: Config): string {
   if (config.patchFile !== undefined && config.patchFile.length > 0) return config.patchFile
   const profilePatchPath = (ctx as Context & { readonly dshProfilePatchPath?: unknown }).dshProfilePatchPath
   if (typeof profilePatchPath === 'string' && profilePatchPath.length > 0) return profilePatchPath
+  if (ctx.baseUrl !== undefined) return fileURLToPath(new URL('./cordis.patch.yml', ctx.baseUrl))
   throw new Error(
-    'mcp-servers: no active profile patch path; boot through dsh or configure patchFile explicitly',
+    'mcp-servers: no active profile directory; boot through dsh or configure patchFile explicitly',
   )
 }
 
@@ -91,11 +99,12 @@ function configView(row: { readonly id: string } & Record<string, unknown>): Mcp
 /** Remote-only gateway for listing and atomically mutating profile-owned MCP rows. */
 export class McpServersGateway extends TypertRemoteService {
   static inject = ['loader']
+  static Config = Config
 
   /** Absolute profile patch-list file read and mutated by this gateway. */
   readonly patchFile: string
 
-  constructor(ctx: Context, config: McpServersGatewayConfig = {}) {
+  constructor(ctx: Context, config: Config = {}) {
     super(ctx, 'mcpServers')
     this.patchFile = resolvePatchFile(ctx, config)
   }
